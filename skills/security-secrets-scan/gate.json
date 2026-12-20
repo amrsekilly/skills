@@ -1,0 +1,11 @@
+{
+  "id": "security-secrets-scan",
+  "name": "Security, Secrets & Skill Supply-Chain Scan",
+  "required": true,
+  "match": [
+    "**/*"
+  ],
+  "command": "node \"{skillDir}/scripts/security-scan.mjs\" --cwd \"{cwd}\" --mode auto",
+  "requiresRunnerDeps": [],
+  "timeoutSec": 90
+}
