@@ -8,6 +8,8 @@ Reusable, open-source skills for AI coding agents (Antigravity, Claude Code, Cod
 |---|---|
 | [`macos-terminal-setup`](./skills/macos-terminal-setup/SKILL.md) | Installs and configures a modern, 100% free and open-source macOS terminal setup (**Ghostty**, **JetBrainsMono Nerd Font**, **Starship**, **zsh-autosuggestions**, and **zsh-syntax-highlighting**) with safe, non-destructive shell migration. |
 | [`accessibility-audit-fix`](./skills/accessibility-audit-fix/SKILL.md) | Evidence-led **WCAG 2.2 AA** audit-and-remediation workflow combining a dual-theme (`dark` + `light`) headless Chrome + `axe-core` scanner, structural heuristics, remediation patterns, and real keyboard/focus verification. |
+| [`seo-audit-fix`](./skills/seo-audit-fix/SKILL.md) | Zero-dependency **technical SEO & AI-search readiness** audit-and-fix workflow validating `robots.txt`, XML sitemaps (`noindex` leaks & `<lastmod>`), canonicals, Open Graph cards & binary image dimensions, JSON-LD schema, RSS `atom:link`, and `llms.txt`. |
+| [`pre-publish-quality-gate`](./skills/pre-publish-quality-gate/SKILL.md) | Extensible **pre-commit / pre-publish gate** with built-in `node:test` release tests that auto-discovers and runs all relevant quality skills via `gate.json` manifests (`accessibility-audit-fix`, `seo-audit-fix`, and any future skill) and blocks publishing on failure. |
 
 ## Install on Another Mac
 
@@ -20,6 +22,8 @@ git clone git@github.com:amrsekilly/skills.git ~/skills
 mkdir -p ~/.gemini/config/skills
 ln -s ~/skills/skills/macos-terminal-setup ~/.gemini/config/skills/macos-terminal-setup
 ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibility-audit-fix
+ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
+ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
 ```
 
 Using HTTPS (useful on work machines without personal SSH keys):
@@ -29,6 +33,8 @@ git clone https://github.com/amrsekilly/skills.git ~/skills
 mkdir -p ~/.gemini/config/skills
 ln -s ~/skills/skills/macos-terminal-setup ~/.gemini/config/skills/macos-terminal-setup
 ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibility-audit-fix
+ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
+ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
 ```
 
 ### Agent Skills CLI (Antigravity, Claude Code, Codex, Cursor, etc.)
@@ -42,10 +48,26 @@ npx skills add amrsekilly/skills
 ```bash
 cp -r ~/skills/skills/macos-terminal-setup ~/.claude/skills/
 cp -r ~/skills/skills/accessibility-audit-fix ~/.claude/skills/
+cp -r ~/skills/skills/seo-audit-fix ~/.claude/skills/
+cp -r ~/skills/skills/pre-publish-quality-gate ~/.claude/skills/
 ```
+
+## Running Tests
+
+```bash
+node --test skills/pre-publish-quality-gate/tests/gate-runner.test.mjs
+```
+
+## Adding Future Quality Skills to the Gate
+
+Drop a `gate.json` manifest into any new skill under `skills/<name>/gate.json` (see [`gate-contract.md`](./skills/pre-publish-quality-gate/references/gate-contract.md)). `pre-publish-quality-gate` discovers and enforces it automatically on the next run.
 
 ## Example Usage
 
 > "Use the `macos-terminal-setup` skill to set up Ghostty with Catppuccin Mocha, JetBrainsMono Nerd Font, Starship, and zsh plugins."
 
 > "Use the `accessibility-audit-fix` skill to audit my web app for WCAG 2.2 AA compliance across light and dark modes, fix every violation, and re-verify keyboard flows."
+
+> "Use the `seo-audit-fix` skill to audit my site's crawlability, sitemap, Open Graph cards, JSON-LD schema, and `llms.txt`, fix every issue, and re-verify live."
+
+> "Run the `pre-publish-quality-gate` skill before committing or deploying these changes."

@@ -1,0 +1,22 @@
+{
+  "id": "accessibility-audit-fix",
+  "name": "WCAG 2.2 AA Accessibility Audit",
+  "required": true,
+  "match": [
+    "src/**",
+    "public/**/*.html",
+    "styles/**",
+    "**/*.astro",
+    "**/*.tsx",
+    "**/*.jsx",
+    "**/*.vue",
+    "**/*.svelte",
+    "**/*.css",
+    "**/*.html",
+    "**/*.md",
+    "**/*.mdx"
+  ],
+  "command": "node {skillDir}/scripts/a11y-audit.mjs --base {base} --routes {routes} --themes {themes}",
+  "requiresRunnerDeps": ["puppeteer-core", "axe-core"],
+  "timeoutSec": 180
+}

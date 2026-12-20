@@ -1,0 +1,18 @@
+{
+  "id": "seo-audit-fix",
+  "name": "Technical SEO, Schema & Sitemap Audit",
+  "required": true,
+  "match": [
+    "src/**",
+    "public/**",
+    "astro.config.*",
+    "next.config.*",
+    "**/*.md",
+    "**/*.mdx",
+    "**/*.astro",
+    "**/*.html"
+  ],
+  "command": "node {skillDir}/scripts/seo-audit.mjs --base {base} --site {site}",
+  "requiresRunnerDeps": [],
+  "timeoutSec": 90
+}
