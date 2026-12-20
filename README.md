@@ -11,6 +11,7 @@ Reusable, open-source skills for AI coding agents (Antigravity, Claude Code, Cod
 | [`seo-audit-fix`](./skills/seo-audit-fix/SKILL.md) | Zero-dependency **technical SEO & AI-search readiness** audit-and-fix workflow validating `robots.txt`, XML sitemaps (`noindex` leaks & `<lastmod>`), canonicals, Open Graph cards & binary image dimensions, JSON-LD schema, RSS `atom:link`, and `llms.txt`. |
 | [`pre-publish-quality-gate`](./skills/pre-publish-quality-gate/SKILL.md) | Extensible **pre-commit / pre-publish gate** with built-in `node:test` release tests that auto-discovers and runs all relevant quality skills via `gate.json` manifests (`accessibility-audit-fix`, `security-secrets-scan`, `seo-audit-fix`, and any future skill) and blocks publishing on failure. |
 | [`security-secrets-scan`](./skills/security-secrets-scan/SKILL.md) | Zero-dependency **security, secrets & AI skill supply-chain scanner** checking commits, repos, and skills for leaked credentials (redacted output), sensitive files, common code vulnerabilities, remote pipe-to-shell commands, hidden Trojan Source Unicode, and prompt-injection patterns. |
+| [`macos-disk-cleanup`](./skills/macos-disk-cleanup/SKILL.md) | Read-only-first **macOS disk cleanup & deep app uninstall** workflow that safely reclaims space from caches, logs, recordings, old installers, `node_modules`, and legacy Intel `/usr/local` toolchains, and removes every remnant of uninstalled apps (Library state, LaunchAgents/Daemons, VPN services, installer receipts, `schg`-locked stubs, and SIP-protected System Extension instructions). |
 
 ## Install on Another Mac
 
@@ -22,6 +23,7 @@ Using SSH:
 git clone git@github.com:amrsekilly/skills.git ~/skills
 mkdir -p ~/.gemini/config/skills
 ln -s ~/skills/skills/macos-terminal-setup ~/.gemini/config/skills/macos-terminal-setup
+ln -s ~/skills/skills/macos-disk-cleanup ~/.gemini/config/skills/macos-disk-cleanup
 ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibility-audit-fix
 ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
 ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
@@ -34,6 +36,7 @@ Using HTTPS (useful on work machines without personal SSH keys):
 git clone https://github.com/amrsekilly/skills.git ~/skills
 mkdir -p ~/.gemini/config/skills
 ln -s ~/skills/skills/macos-terminal-setup ~/.gemini/config/skills/macos-terminal-setup
+ln -s ~/skills/skills/macos-disk-cleanup ~/.gemini/config/skills/macos-disk-cleanup
 ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibility-audit-fix
 ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
 ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
@@ -50,6 +53,7 @@ npx skills add amrsekilly/skills
 
 ```bash
 cp -r ~/skills/skills/macos-terminal-setup ~/.claude/skills/
+cp -r ~/skills/skills/macos-disk-cleanup ~/.claude/skills/
 cp -r ~/skills/skills/accessibility-audit-fix ~/.claude/skills/
 cp -r ~/skills/skills/seo-audit-fix ~/.claude/skills/
 cp -r ~/skills/skills/pre-publish-quality-gate ~/.claude/skills/
@@ -78,3 +82,5 @@ Drop a `gate.json` manifest into any new skill under `skills/<name>/gate.json` (
 > "Run the `pre-publish-quality-gate` skill before committing or deploying these changes."
 
 > "Use the `security-secrets-scan` skill to scan my staged commit and any new AI skills for secrets, vulnerabilities, or supply-chain risks before committing."
+
+> "Use the `macos-disk-cleanup` skill to audit what's using disk space on my Mac and help me safely free up space, or completely remove all remnants of an uninstalled app."
