@@ -12,6 +12,7 @@ Reusable, open-source skills for AI coding agents (Antigravity, Claude Code, Cod
 | [`pre-publish-quality-gate`](./skills/pre-publish-quality-gate/SKILL.md) | Extensible **pre-commit / pre-publish gate** with built-in `node:test` release tests that auto-discovers and runs all relevant quality skills via `gate.json` manifests (`accessibility-audit-fix`, `security-secrets-scan`, `seo-audit-fix`, and any future skill) and blocks publishing on failure. |
 | [`security-secrets-scan`](./skills/security-secrets-scan/SKILL.md) | Zero-dependency **security, secrets & AI skill supply-chain scanner** checking commits, repos, and skills for leaked credentials (redacted output), sensitive files, common code vulnerabilities, remote pipe-to-shell commands, hidden Trojan Source Unicode, and prompt-injection patterns. |
 | [`macos-disk-cleanup`](./skills/macos-disk-cleanup/SKILL.md) | Read-only-first **macOS disk cleanup & deep app uninstall** workflow that safely reclaims space from caches, logs, recordings, old installers, `node_modules`, and legacy Intel `/usr/local` toolchains, and removes every remnant of uninstalled apps (Library state, LaunchAgents/Daemons, VPN services, installer receipts, `schg`-locked stubs, and SIP-protected System Extension instructions). |
+| [`wifi-router-audit-fix`](./skills/wifi-router-audit-fix/SKILL.md) | Evidence-led **home Wi-Fi & router audit, hardening, and optimization** workflow with a zero-dependency redacted CDP inspector (`router-cdp.mjs`): baselines RSSI/SNR and LAN vs. WAN packet loss, fixes *"Weak Security"* (`WPA2-AES`), disables WPS/Band Steering, splits 2.4 GHz & 5 GHz cleanly, sets custom DNS, checks physical WAN line health, and re-verifies before/after results. |
 
 ## Install on Another Mac
 
@@ -28,6 +29,7 @@ ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibil
 ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
 ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
 ln -s ~/skills/skills/security-secrets-scan ~/.gemini/config/skills/security-secrets-scan
+ln -s ~/skills/skills/wifi-router-audit-fix ~/.gemini/config/skills/wifi-router-audit-fix
 ```
 
 Using HTTPS (useful on work machines without personal SSH keys):
@@ -41,6 +43,7 @@ ln -s ~/skills/skills/accessibility-audit-fix ~/.gemini/config/skills/accessibil
 ln -s ~/skills/skills/seo-audit-fix ~/.gemini/config/skills/seo-audit-fix
 ln -s ~/skills/skills/pre-publish-quality-gate ~/.gemini/config/skills/pre-publish-quality-gate
 ln -s ~/skills/skills/security-secrets-scan ~/.gemini/config/skills/security-secrets-scan
+ln -s ~/skills/skills/wifi-router-audit-fix ~/.gemini/config/skills/wifi-router-audit-fix
 ```
 
 ### Agent Skills CLI (Antigravity, Claude Code, Codex, Cursor, etc.)
@@ -58,6 +61,7 @@ cp -r ~/skills/skills/accessibility-audit-fix ~/.claude/skills/
 cp -r ~/skills/skills/seo-audit-fix ~/.claude/skills/
 cp -r ~/skills/skills/pre-publish-quality-gate ~/.claude/skills/
 cp -r ~/skills/skills/security-secrets-scan ~/.claude/skills/
+cp -r ~/skills/skills/wifi-router-audit-fix ~/.claude/skills/
 ```
 
 ## Running Tests
@@ -84,3 +88,5 @@ Drop a `gate.json` manifest into any new skill under `skills/<name>/gate.json` (
 > "Use the `security-secrets-scan` skill to scan my staged commit and any new AI skills for secrets, vulnerabilities, or supply-chain risks before committing."
 
 > "Use the `macos-disk-cleanup` skill to audit what's using disk space on my Mac and help me safely free up space, or completely remove all remnants of an uninstalled app."
+
+> "Use the `wifi-router-audit-fix` skill to diagnose unstable Wi-Fi, fix the Weak Security warning on my Apple devices, optimize channels and DNS on my router, and verify the before/after improvement."
